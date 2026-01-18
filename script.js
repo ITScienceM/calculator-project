@@ -1,5 +1,3 @@
-// filepath: h:\My Code\script.js
-
 const display = document.querySelector('.Calculator input');
 const buttons = document.querySelectorAll('.Calculator button');
 
@@ -17,6 +15,7 @@ function handleNumber(num) {
         currentValue = num;
         shouldResetDisplay = false;
     } else {
+        if(num === '.' && currentValue.includes('.')) return; // prevent multiple dots
         currentValue = currentValue === '0' ? num : currentValue + num;
     }
     updateDisplay();
